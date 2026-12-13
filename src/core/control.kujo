@@ -20,7 +20,7 @@ func severity_rank(severity) {
 }
 
 func bounded_control(value) {
-    return len(to_json(value)) <= 1048576
+    return byte_length(to_json(value)) <= 1048576
 }
 
 func validate_execution_result(result) {

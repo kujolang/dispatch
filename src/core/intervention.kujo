@@ -17,7 +17,7 @@ func validate_intervention_decision(decision, run_state) {
     if type(decision) != "dict"||dict_get_or(decision, "schema", "") != "kujo.intervention-decision/v2" {
         return intervention_error("invalid_intervention_decision", "Decision schema must be kujo.intervention-decision/v2.")
     }
-    if len(to_json(decision)) > 1048576 {return intervention_error("invalid_intervention_decision", "Decision exceeds 1 MiB.")}
+    if byte_length(to_json(decision)) > 1048576 {return intervention_error("invalid_intervention_decision", "Decision exceeds 1 MiB.")}
     required := ["decision_id", "request_id", "boundary_id", "action", "reason", "decided_at"]
     for field in required {
         if type(dict_get_or(decision, field, null)) != "string"||trim(decision[field]) == "" {
