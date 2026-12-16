@@ -119,3 +119,5 @@ grep -q '"ok":true' "$fixture_dir/idempotent-resumed.json"
 [[ "$(<"$idempotent_marker")" == "$idempotent_id:work" ]]
 grep -q '"status":"completed"' "$fixture_dir/$idempotent_id/state.json"
 echo "Run locking, at-least-once crash replay, and external idempotency passed."
+
+KUJO_BIN="$KUJO_BIN" bash tests/run_lock_sink_tests.sh

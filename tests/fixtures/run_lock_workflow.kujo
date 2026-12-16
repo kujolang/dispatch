@@ -4,6 +4,23 @@ from src.core.state import create_run_state, load_run_state
 from src.core.runner import run_workflow
 from src.tools.tool import create_tool_registry, register_tool, create_tool
 from src.core.utils import dict_get_or
+from src.core.errors import tool_execution_error
+
+func record_effect(path, key) {
+	try {
+		write_file_atomic(path, key, false)
+	} except write_error {
+		# A previous attempt is a replay only if its exact key is durable.
+		try {
+			if read_file(path) != key {
+				return tool_execution_error("fixture_side_effect", "Conflicting effect key", false)
+			}
+		} except read_error {
+			return tool_execution_error("fixture_side_effect", "Cannot verify effect marker", false)
+		}
+	}
+	return {"ok": true}
+}
 
 values := args()
 mode := values[0]
@@ -37,7 +54,8 @@ registry := register_tool(registry, create_tool(
 	func(payload, context) {
 		if mode == "idempotent" {
 			# Model an external effect sink that atomically accepts a stable key.
-			try { write_file_atomic(marker_path, context["effect_idempotency_key"], false) } except err {}
+			effect := record_effect(marker_path, context["effect_idempotency_key"])
+			if effect["ok"] == false { return effect }
 		} else {
 			append_file(marker_path, "effect\n")
 		}
