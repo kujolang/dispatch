@@ -129,8 +129,16 @@ export func policy_controls(state, step) {
     return {"controls":controls, "artifacts":raws}
 }
 export func dispatch_budget(state) {
-    if accounting_enabled(state) {return accounting_budget(state)}
-    limit := static_policy(state)["budget"]["max_program_dispatches"];used := len(keys(dict_get_or(state, "node_dispatches", {})))
+    # Reuse the required metadata and avoid allocating a list of dispatch keys.
+    metadata := state["workflow_definition"]["metadata"]
+    if has_key(metadata, "graph_accounting")&&accounting_enabled(state) {return accounting_budget(state)}
+    limit := metadata["graph_policy"]["budget"]["max_program_dispatches"]
+    used := 0
+    if has_key(state, "node_dispatches") {
+        dispatches := state["node_dispatches"]
+        if type(dispatches) == "dict" {used = len(dispatches)}
+        else {used = len(keys(dispatches))}
+    }
     return {"unit":"program_dispatch_reservations", "used":used, "limit":limit, "exhausted":used >= limit, "on_exhaustion":"block"}
 }
 export func failure_strategy(state, step, outcome) {

@@ -1,0 +1,17 @@
+from src.core.graph_policy import dispatch_budget
+
+func need(ok) {if ok != true {throw("budget_projection_failed")}}
+metadata := {"graph_policy":{"budget":{"max_program_dispatches":2}}}
+workflow := {"metadata":metadata, "steps":[{"id":"a", "config":{"node_execution":{"max_attempts":2}}}]}
+state := {"workflow_definition":workflow}
+need(dispatch_budget(state)["used"] == 0)
+state["node_dispatches"] := {"a":{}, "b":{}}
+result := dispatch_budget(state)
+need(result["used"] == 2&&result["exhausted"]&&result["unit"] == "program_dispatch_reservations")
+metadata["graph_accounting"] := "dispatch.graph-attempt-accounting/v1alpha1"
+workflow["metadata"] := metadata
+state["workflow_definition"] := workflow
+state["graph_attempts"] := {"a":[{"dispatch":{}, "release":null}, {"dispatch":null, "release":null}]}
+result = dispatch_budget(state)
+need(result["unit"] == "program_dispatches"&&result["consumed"] == 1&&result["reserved"] == 1&&result["exhausted"])
+print("budget projection passed")
