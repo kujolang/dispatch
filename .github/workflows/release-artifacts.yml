@@ -54,7 +54,7 @@ jobs:
         with:
           persist-credentials: false
           repository: kujolang/kujo
-          ref: 357796a1a868f2c80bc8f7b8edcc7d6aff384f04
+          ref: 82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
           path: .release/kujo
       - name: Resolve AI SDK commit from the tagged manifest
         id: sdk-pin
@@ -74,13 +74,13 @@ jobs:
         with:
           persist-credentials: false
           repository: kujolang/workcell
-          ref: 4ec4227f8190e05a329c2ee2975d77fce7872313
+          ref: 189d7ab6e975301a0e5100b65e8ad3fe4a584573
           path: .release/workcell
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           repository: kujolang/ability
-          ref: 2dc7d4e9eb25e987544ac48793cd11d1999c45e0
+          ref: fd5d34fba5eb5ae1a3f54836a0596d0248e87bc1
           path: .release/ability
       - name: Check offline adapter tools
         run: |
@@ -88,27 +88,27 @@ jobs:
           command -v sqlite3
       - name: Install previous release runtime for upgrade rehearsal
         id: previous-runtime
-        uses: kujolang/kujo/.github/actions/setup-kujo@fc53093f35e4236682bbbf5ab1ccc8d2b4df990c
+        uses: kujolang/kujo/.github/actions/setup-kujo@82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
         with:
           version: v1.6.0
       - name: Install reviewed Kujo release
-        uses: kujolang/kujo/.github/actions/setup-kujo@fc53093f35e4236682bbbf5ab1ccc8d2b4df990c
+        uses: kujolang/kujo/.github/actions/setup-kujo@82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
         with:
-          version: v1.8.1
+          version: v1.11.0
       - run: echo "KUJO_BIN=$(command -v kujo)" >> "$GITHUB_ENV"
       - name: Checkout controlled Agents SDK participant
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           repository: kujolang/agents-sdk
-          ref: 5a9d5525e511a293b743b1c44d9ef270fd491f9f
+          ref: 616e0c2f017354ffdc0fb00b680d057b3383b4cd
           path: .release/agents-sdk-wave-d
       - name: Checkout controlled MCP participant
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           repository: kujolang/mcp
-          ref: c6b2b17a65f66e4096cd4b68bc89b1a3fe352a46
+          ref: fb7dee1baa50bc0aa6c7c194f4f022ac5fc20b5a
           path: .release/mcp-wave-d
       - name: Select Python for the locked participant wheels
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -177,7 +177,7 @@ jobs:
           sha256sum "$artifact" > "$artifact.sha256"
           commit_sha="$(git rev-parse HEAD)"
           artifact_sha="$(awk '{print $1}' "$artifact.sha256")"
-          printf '{"schema_version":"1.0","tag":"%s","dispatch_commit":"%s","artifact":"%s","artifact_sha256":"%s","dependency_manifest":"release/dispatch-v1.4.1.refs"}\n' \
+          printf '{"schema_version":"1.0","tag":"%s","dispatch_commit":"%s","artifact":"%s","artifact_sha256":"%s","dependency_manifest":"release/dispatch-v1.4.2.refs"}\n' \
             "$GITHUB_REF_NAME" "$commit_sha" "$artifact" "$artifact_sha" \
             > "dispatch-${GITHUB_REF_NAME}-provenance.json"
       - name: Attest source artifact provenance
@@ -188,7 +188,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --title "Dispatch $GITHUB_REF_NAME" --notes-file docs/RELEASE_1_4_1.md
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --title "Dispatch $GITHUB_REF_NAME" --notes-file docs/RELEASE_1_4_2.md
           gh release upload "$GITHUB_REF_NAME" "dispatch-${GITHUB_REF_NAME}.tar.gz" "dispatch-${GITHUB_REF_NAME}.tar.gz.sha256" "dispatch-${GITHUB_REF_NAME}-provenance.json" --clobber
 
   clean-install:
@@ -204,7 +204,7 @@ jobs:
         run: |
           curl -fsSL "https://raw.githubusercontent.com/kujolang/kujo/fc53093f35e4236682bbbf5ab1ccc8d2b4df990c/install.sh" \
             | bash -s -- --package dispatch \
-                --release-manifest "https://raw.githubusercontent.com/kujolang/dispatch/${GITHUB_REF_NAME}/release/dispatch-v1.4.1.refs"
+                --release-manifest "https://raw.githubusercontent.com/kujolang/dispatch/${GITHUB_REF_NAME}/release/dispatch-v1.4.2.refs"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Verify installed workload outside source tree
         env:

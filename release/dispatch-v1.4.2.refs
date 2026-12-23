@@ -1,0 +1,5 @@
+# Dispatch 1.4.2 installer closure; exact released Kujo 1.11.0, AI SDK 1.3.0 and Agents SDK 1.1.4.
+kujo=82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
+ai-sdk=d67d9d953dd186834a191df7979dab2d20e9b1cd
+agents-sdk=616e0c2f017354ffdc0fb00b680d057b3383b4cd
+dispatch=v1.4.2

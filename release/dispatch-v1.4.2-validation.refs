@@ -1,0 +1,12 @@
+# Exact released companion sources for 1.4.2 integration validation.
+# Workcell/Ability/MCP are opt-in integrations, not mandatory base installer packages.
+kujo=82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
+ai-sdk=d67d9d953dd186834a191df7979dab2d20e9b1cd
+agents-sdk=616e0c2f017354ffdc0fb00b680d057b3383b4cd
+workcell=189d7ab6e975301a0e5100b65e8ad3fe4a584573
+ability=fd5d34fba5eb5ae1a3f54836a0596d0248e87bc1
+mcp=fb7dee1baa50bc0aa6c7c194f4f022ac5fc20b5a
+
+# Experimental operator/graph validation; separate from installation closure.
+workcell-graph=0f9595b79872d2500f0bb35a8cf6227171fd7eeb
+eval=71e66dff780d6930bcbe093c046bf31aa26411df

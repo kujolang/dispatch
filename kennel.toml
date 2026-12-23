@@ -1,6 +1,6 @@
 [package]
 name = "dispatch"
-version = "1.4.1"
+version = "1.4.2"
 description = "Reliable workflow orchestration for multi-step AI agent systems in Kujo."
 license = "MIT"
 authors = ["Kujolang <contact@kujolang.ai>"]
@@ -30,7 +30,7 @@ output = "dist"
 artifacts = []
 
 [dependencies]
-ai-sdk = { source = "github:kujolang/ai-sdk", commit = "f3126dded28102f40d0ddecd50a559105c66f905" }
+ai-sdk = { source = "github:kujolang/ai-sdk", commit = "d67d9d953dd186834a191df7979dab2d20e9b1cd" }
 
 [dev-dependencies]
 

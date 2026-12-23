@@ -4,6 +4,11 @@ Version source: `kennel.toml`; CLI and `kujo.toml` must agree. Historical releas
 entries are retained below. Experimental contract versions are independent of
 Dispatch's version.
 
+## 1.4.2 - 2026-12-23
+
+- Verify compatibility with the official Kujo 1.11.0 release.
+- Pin AI SDK 1.3.0 and Agents SDK 1.1.4. Enforce byte limits in UTF-8 and reject unverified replays in effect fixtures.
+
 ## [1.4.1] - 2026-10-21
 
 - Require patched Node.js 26.12.1 for interoperability checks and release tooling.
